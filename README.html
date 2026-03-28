@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><meta charset="UTF-8"><title>home-assistant-venue-automation</title></head>
+<body>
+<h1>home-assistant-venue-automation</h1>
+<p>Home Assistant Automatisierungsscripts für ein Event-Venue.<br>
+Läuft auf einem Raspberry Pi mit Home Assistant OS.</p>
+
+<h2>Projekte</h2>
+
+<h3>scripts/send_osc.py</h3>
+<p>Sendet OSC-Befehle von Home Assistant an QLC+ (Lichtsteuerung).<br>
+Aufruf: <code>python3 send_osc.py &lt;host&gt; &lt;port&gt; &lt;osc_path&gt; &lt;value&gt;</code></p>
+
+<h3>gmail_to_copilot/</h3>
+<ul>
+  <li><strong>report_processor.py</strong> — Liest Veranstaltungsberichte aus Gmail und schreibt Felder via API in co*pilot</li>
+  <li><strong>replace_jotform_links.py</strong> — Setzt mailto-Links für zukünftige Events in co*pilot</li>
+  <li><strong>set_vorgangsnummer.py</strong> — Vergibt automatisch Vorgangsnummern (VENUE-YYYY-NNNN) an bestätigte Events</li>
+  <li><strong>config.json.example</strong> — Konfigurationsvorlage (echte config.json nicht im Repo)</li>
+</ul>
+
+<h3>addons/smtp_relay/</h3>
+<p>Home Assistant Local Add-on: Empfängt Scans vom Drucker per SMTP (Port 25) und leitet sie an Zieladressen + CC weiter.</p>
+
+<h2>Setup</h2>
+<ol>
+  <li><code>cp gmail_to_copilot/config.json.example gmail_to_copilot/config.json</code></li>
+  <li>config.json mit eigenen Credentials befüllen</li>
+  <li>Venue-Slugs in report_processor.py anpassen (YOUR_VENUE_SLUG)</li>
+  <li>Scripts nach /config/gmail_to_copilot/ auf den Pi kopieren</li>
+  <li>SMTP Relay Add-on nach /addons/smtp_relay/ kopieren und in HA installieren</li>
+</ol>
+
+<h2>Abhängigkeiten</h2>
+<pre>pip install aiosmtpd</pre>
+<p>Alle anderen Imports sind Python-Standardbibliothek.</p>
+</body>
+</html>
