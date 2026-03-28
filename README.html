@@ -2,3 +2,64 @@ scripts/send_osc.py
 Sendet OSC-Befehle von Home Assistant an QLC+ (Lichtsteuerung).
 Aufruf: python3 send_osc.py <host> <port> <osc_path> <value>
 
+send_osc.py
+OSC-Steuerung von Home Assistant zu QLC+
+
+Was macht das Script?
+Das Script sendet einen einzelnen OSC-Befehl per UDP an QLC+ (die Lichtsteuerungssoftware). Home Assistant ruft es via shell_command auf - kein Server, kein Daemon, ein Aufruf pro Aktion.
+Optional: Wenn der Aufruf eine Farbe betrifft (rot, gruen, blau, amber, weiss, pink), aktualisiert das Script automatisch einen input_select Helper in Home Assistant. Damit wissen Bubble Card Buttons welche Farbe gerade aktiv ist und koennen sich entsprechend einfaerben.
+
+Aufruf
+
+
+
+
+OSC-Pfad Struktur
+Alle Pfade folgen diesem Schema:
+
+
+
+
+Der mittlere Teil des Pfads (z.B. down, washer, par) bestimmt auch den Namen des input_select Helpers: input_select.qlc_down_farbe, input_select.qlc_washer_farbe usw.
+
+Beispiele
+
+
+Home Assistant Integration
+1. shell_command.yaml
+Jede Aktion bekommt einen Eintrag in der shell_command.yaml:
+
+
+
+
+2. HA_TOKEN holen und eintragen
+In Home Assistant: Profil (unten links) -> Sicherheit -> Long-Lived Access Tokens
+"Token erstellen" klicken, Namen vergeben (z.B. "send_osc")
+Token kopieren (wird nur einmal angezeigt!)
+In jedem shell_command Eintrag HA_TOKEN=<token> vorne einsetzen
+
+input_select Helper anlegen
+Fuer jede Lichtgruppe die Farb-Feedback benoetigt muss ein input_select Helper angelegt werden.
+
+In Home Assistant anlegen
+Einstellungen -> Gerate & Dienste -> Helfer -> Helfer erstellen
+Typ: Auswahlliste (input_select)
+Name exakt so: qlc_down_farbe (fuer /qlc/down/...)
+Optionen: rot, gruen, blau, amber, weiss, pink
+
+Das Script leitet den Helpers-Namen automatisch aus dem OSC-Pfad ab:
+
+
+Bubble Card Styling
+Bubble Card Buttons koennen sich dynamisch einfaerben, je nachdem welche Option im input_select aktiv ist.
+
+Beispiel: Farb-Button Rot
+
+
+
+
+Alle Farben in einem Button-Grid
+
+
+
+
