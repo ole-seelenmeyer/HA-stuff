@@ -27,7 +27,7 @@ if len(parts) >= 3 and parts[-1] in farben:
         import urllib.request, json
         url = "http://localhost:8123/api/services/input_select/select_option"
         headers = {
-            "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiI0YjcxMmUxYTNlOTU0OTkyOTAyMjQ4Yzg4Yzg5M2U0OSIsImlhdCI6MTc3MzQyNTI2MSwiZXhwIjoyMDg4Nzg1MjYxfQ.c0nD02bqdLpJCTBvPnhLqqjd09HaANILi1BErDnJSTc",
+            "Authorization": "Bearer xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
             "Content-Type": "application/json"
         }
         data = json.dumps({"entity_id": entity, "option": farbe}).encode()
